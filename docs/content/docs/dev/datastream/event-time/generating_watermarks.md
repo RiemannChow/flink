@@ -158,14 +158,16 @@ withTimestampsAndWatermarks
 ```python
 env = StreamExecutionEnvironment.get_execution_environment()
 
-# currently read_file is not supported in PyFlink
+file_source = FileSource.for_record_stream_format(
+    StreamFormat.text_line_format(charset), my_file_path).build()
+
 stream = env \
-    .read_text_file(my_file_path, charset) \
+    .from_source(file_source, WatermarkStrategy.no_watermarks(), "File Source") \
     .map(lambda s: MyEvent.from_string(s))
 
 with_timestamp_and_watermarks = stream \
     .filter(lambda e: e.severity() == WARNING) \
-    .assign_timestamp_and_watermarks(<watermark strategy>)
+    .assign_timestamps_and_watermarks(watermark_strategy)
 
 with_timestamp_and_watermarks \
     .key_by(lambda e: e.get_group()) \
