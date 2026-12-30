@@ -60,16 +60,16 @@ Maxwell provides a unified format for changelog, here is a simple example for an
 ```json
 {
    "database":"test",
-   "table":"e",
-   "type":"insert",
+   "table":"products",
+   "type":"update",
    "ts":1477053217,
    "xid":23396,
    "commit":true,
    "position":"master.000006:800911",
    "server_id":23042,
    "thread_id":108,
-   "primary_key": [1, "2016-10-21 05:33:37.523000"],
-   "primary_key_columns": ["id", "c"],
+   "primary_key": [111],
+   "primary_key_columns": ["id"],
    "data":{
      "id":111,
      "name":"scooter",
@@ -77,7 +77,7 @@ Maxwell provides a unified format for changelog, here is a simple example for an
      "weight":5.15
    },
    "old":{
-     "weight":5.18,
+     "weight":5.18
    }
 }
 ```
